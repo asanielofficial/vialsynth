@@ -805,6 +805,9 @@ void ModulationManager::modulationDraggedToHoverSlider(ModulationAmountKnob* hov
 }
 
 void ModulationManager::modulationDraggedToComponent(Component* component, bool bipolar) {
+  if (std::getenv("VIALSYNTH_SHOT") != nullptr)
+    fprintf(stderr, "SHOT toComponent comp=%s modulator=%d\n", component ? component->getName().toRawUTF8() : "-",
+            current_modulator_ != nullptr);
   if (component && current_modulator_ && destination_lookup_.count(component->getName().toStdString())) {
     std::string name = component->getName().toStdString();
 
@@ -945,6 +948,8 @@ void ModulationManager::modulationDragged(const MouseEvent& e) {
       hover_knob = selected_modulation_sliders_[i].get();
   }
 
+  if (std::getenv("VIALSYNTH_SHOT") != nullptr)
+    fprintf(stderr, "SHOT hover_knob=%d\n", hover_knob != nullptr);
   if (hover_knob && hover_knob->isCurrentModulator())
     return;
 
