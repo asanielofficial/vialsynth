@@ -1057,8 +1057,9 @@ void SinglePopupSelector::setPosition(Point<int> position, Rectangle<int> bounds
   if (y + height > bounds.getBottom())
     y = bounds.getBottom() - height;
   y = std::max(0, y);
-
-  sub_on_left_ = sub_width > 0 && x + main_width_ + sub_width > bounds.getRight();
+  // Keep the menu inside the bounds, in a narrow window too, with its submenus on the side that has room.
+  x = std::max(0, std::min(x, bounds.getRight() - main_width_));
+  sub_on_left_ = sub_width > 0 && x + main_width_ + sub_width > bounds.getRight() && x >= sub_width;
   main_x_ = sub_on_left_ ? sub_width : 0;
   int total_width = main_width_ + sub_width;
   setBounds(x - main_x_, y, total_width, height);

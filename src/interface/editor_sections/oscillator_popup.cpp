@@ -41,6 +41,14 @@ OscillatorPopupInterface::OscillatorPopupInterface(SynthGuiInterface* main, vita
         spectral ? TableSettingsEditor::kSpectral : TableSettingsEditor::kDistort, prefix,
         vital::FxTables::oscSlot(oscillator, spectral), mono_modulations, poly_modulations, subtitle, !spectral);
     editor->setVisibilityCallback([close](bool visible) { if (!visible) close(); });
+    int slot = vital::FxTables::oscSlot(oscillator, spectral);
+    editor->setImportCallback([this, slot](String name, InputStream* stream, WavetableCreator::AudioFileLoadStyle style) {
+      if (table_host_ == nullptr) {
+        delete stream;
+        return false;
+      }
+      return table_host_->loadAudioAsWavetable(slot, name, stream, style);
+    });
 
     // Dragging the display moves the mode's amount, which sits in a bar under it.
     amount_slider_ = std::make_unique<SynthSlider>(prefix + (spectral ? "_spectral_morph_amount" :
@@ -141,7 +149,7 @@ String OscillatorPopupInterface::titleFor(int oscillator, int kind) {
 }
 
 Rectangle<int> OscillatorPopupInterface::defaultSize(int kind) {
-  return kind < 3 ? Rectangle<int>(0, 0, 720, 420) : Rectangle<int>(0, 0, 560, 520);
+  return kind < 3 ? Rectangle<int>(0, 0, 720, 520) : Rectangle<int>(0, 0, 640, 560);
 }
 
 void OscillatorPopupInterface::paintBackground(Graphics& g) {
@@ -278,7 +286,8 @@ OscillatorPopupWindow::OscillatorPopupWindow(const String& title, OscillatorPopu
   setAlwaysOnTop(true);
   setContentOwned(content, true);
   setResizable(true, false);
-  setResizeLimits(420, 320, 2000, 1600);
+  // Large enough for the menus and the browser that open inside the window (they cannot leave it).
+  setResizeLimits(640, 520, 2000, 1600);
 }
 
 SynthSlider* OscillatorPopupInterface::sliderAtScreenPoint(Point<int> screen_point, bool& over_popup) {

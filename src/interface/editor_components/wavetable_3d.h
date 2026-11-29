@@ -92,6 +92,8 @@ class Wavetable3d : public OpenGlComponent, public AudioFileDropSource {
         virtual void resynthesizeToWavetable() = 0;
         virtual void textToWavetable() = 0;
         virtual void saveWavetable() = 0;
+        // A wavetable file (not audio) was dropped on a table display.
+        virtual void wavetableFileDropped(const File& file) { }
     };
 
     Wavetable3d(int index, const vital::output_map& mono_modulations, const vital::output_map& poly_modulations);
@@ -146,6 +148,23 @@ class Wavetable3d : public OpenGlComponent, public AudioFileDropSource {
     bool isActive() { return active_; }
 
     void audioFileLoaded(const File& file) override;
+
+    // Table displays (the oscillators' and effects' table menus) also take wavetable files by drag and drop.
+    bool isInterestedInFileDrag(const StringArray& files) override {
+      if (table_mode_ && files.size() == 1 && isWavetableFile(files[0]))
+        return true;
+      return AudioFileDropSource::isInterestedInFileDrag(files);
+    }
+
+    void filesDropped(const StringArray& files, int x, int y) override {
+      if (table_mode_ && files.size() == 1 && isWavetableFile(files[0])) {
+        for (Listener* listener : listeners_)
+          listener->wavetableFileDropped(File(files[0]));
+        drag_load_style_ = WavetableCreator::kNone;
+        return;
+      }
+      AudioFileDropSource::filesDropped(files, x, y);
+    }
     void updateDraggingPosition(int x, int y);
 
     void fileDragEnter(const StringArray& files, int x, int y) override {
@@ -166,6 +185,10 @@ class Wavetable3d : public OpenGlComponent, public AudioFileDropSource {
     vital::Wavetable* getWavetable() { return wavetable_; }
 
   private:
+    static bool isWavetableFile(const String& path) {
+      return File(path).getFileExtension().equalsIgnoreCase(String(".") + vital::kWavetableExtension);
+    }
+
     float frameSliderValue() const;
     // The frame being shown for each voice: the slider's, plus the modulation of the control it stands for.
     vital::poly_float frameValue();
