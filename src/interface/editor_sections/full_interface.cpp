@@ -145,8 +145,8 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       FILE* f = fopen("/tmp/vs_coords.txt", "w");
       fprintf(stderr, "SHOT coords popup=%d\n", popup != nullptr);
       auto buttons = safe->getAllModulationButtons();
-      if (f && buttons.count("lfo_1")) {
-        Point<int> c = buttons["lfo_1"]->getScreenBounds().getCentre();
+      if (f && buttons.count("macro_control_1")) {
+        Point<int> c = buttons["macro_control_1"]->getScreenBounds().getCentre();
         fprintf(f, "lfo %d %d\n", c.x, c.y);
         fprintf(stderr, "SHOT lfo %d %d\n", c.x, c.y);
       }
