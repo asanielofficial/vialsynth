@@ -165,6 +165,7 @@ class TableSettingsEditor : public SynthSection, public Wavetable3d::Listener, p
     }
 
     // The rest of the display's interface belongs to its right-click menu, which the effect build does not show.
+    void wavetableFileDropped(const File& file) override { loadFile(file); }
     void loadWavetable(json& wavetable_data) override { }
     void loadDefaultWavetable() override { }
     void resynthesizeToWavetable() override { }

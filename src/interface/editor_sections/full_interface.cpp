@@ -1173,6 +1173,7 @@ void FullInterface::showOscillatorWarpEditor(int oscillator, int kind) {
                                                  poly_modulations_, current_skin_);
     Rectangle<int> size = OscillatorPopupInterface::defaultSize(kind);
     content->setSize(size.getWidth(), size.getHeight());
+    content->setTableHost(this);
     auto* window = new OscillatorPopupWindow(OscillatorPopupInterface::titleFor(oscillator, kind), content);
     Component::SafePointer<OscillatorPopupWindow> safe(window);
     content->setCloseCallback([safe]() {
@@ -1290,8 +1291,13 @@ bool FullInterface::loadAudioAsWavetable(int index, const String& name, InputStr
 void FullInterface::popupBrowser(SynthSection* owner, Rectangle<int> bounds, std::vector<File> directories,
                                  String extensions, std::string passthrough_name,
                                  std::string additional_folders_name) {
+  // The browser stays inside this window (a small window shifts and shrinks it).
+  Rectangle<int> browser_bounds = getLocalArea(owner, bounds);
+  browser_bounds.setSize(std::min(browser_bounds.getWidth(), getWidth()), std::min(browser_bounds.getHeight(), getHeight()));
+  browser_bounds.setPosition(std::max(0, std::min(browser_bounds.getX(), getWidth() - browser_bounds.getWidth())),
+                             std::max(0, std::min(browser_bounds.getY(), getHeight() - browser_bounds.getHeight())));
   popup_browser_->setIgnoreBounds(getLocalArea(owner, owner->getLocalBounds()));
-  popup_browser_->setBrowserBounds(getLocalArea(owner, bounds));
+  popup_browser_->setBrowserBounds(browser_bounds);
   popup_browser_->setVisible(true);
   popup_browser_->grabKeyboardFocus();
   popup_browser_->setOwner(owner);

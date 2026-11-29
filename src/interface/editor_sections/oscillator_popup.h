@@ -35,6 +35,13 @@ class OscillatorPopupInterface : public FullInterface, public SynthGuiInterface,
 
     void setCloseCallback(std::function<void()> callback) { close_callback_ = callback; }
 
+    // The main window's interface, which owns the wavetable editors of the oscillators' tables: this window only
+    // shows them, so loading, naming and saving a table go through it.
+    void setTableHost(FullInterface* host) { table_host_ = host; }
+    void tableLoadFile(int slot, const File& file) override { if (table_host_) table_host_->tableLoadFile(slot, file); }
+    std::string tableName(int slot) override { return table_host_ ? table_host_->tableName(slot) : std::string(); }
+    void tableSave(int slot) override { if (table_host_) table_host_->tableSave(slot); }
+
     void paintBackground(Graphics& g) override;
     void resized() override;
     void parentHierarchyChanged() override { SynthSection::parentHierarchyChanged(); }
@@ -50,6 +57,7 @@ class OscillatorPopupInterface : public FullInterface, public SynthGuiInterface,
     void syncValues();
 
     SynthGuiInterface* main_;
+    FullInterface* table_host_ = nullptr;
     std::function<void()> close_callback_;
     std::unique_ptr<SynthSection> content_;
     std::unique_ptr<SynthSlider> amount_slider_;
