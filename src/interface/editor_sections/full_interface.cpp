@@ -133,9 +133,51 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
                                                           synth_data->synth->getEngine());
   addSubSection(effects_interface_.get());
   effects_interface_->setVisible(false);
-  if (std::getenv("VIALSYNTH_SHOT") != nullptr) {   // developer aid for CI screenshots
+  if (std::getenv("VIALSYNTH_SHOT") != nullptr) {   // developer aid for CI screenshots and tests
     Component::SafePointer<FullInterface> safe(this);
-    Timer::callAfterDelay(7000, [safe]() mutable { if (safe != nullptr) { safe->tabSelected(1); safe->effects_interface_->selfTestAddCopy(vital::constants::kResonator); } });
+    Timer::callAfterDelay(7000, [safe]() mutable { if (safe != nullptr) safe->showOscillatorWarpEditor(0, 3); });
+    Timer::callAfterDelay(12000, [safe]() mutable {
+      if (safe == nullptr) return;
+      SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
+      auto* popup = dynamic_cast<OscillatorPopupInterface*>(
+          safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
+      FILE* f = fopen("/tmp/vs_coords.txt", "w");
+      auto buttons = safe->getAllModulationButtons();
+      if (f && buttons.count("lfo_1")) {
+        Point<int> c = buttons["lfo_1"]->getScreenBounds().getCentre();
+        fprintf(f, "lfo %d %d\n", c.x, c.y);
+      }
+      if (f && popup) {
+        auto sliders = popup->getAllSliders();
+        for (const char* name : { "osc_1_table_gain", "osc_1_spectral_morph_amount" })
+          if (sliders.count(name)) {
+            Point<int> c = sliders[name]->getScreenBounds().getCentre();
+            fprintf(f, "%s %d %d\n", name, c.x, c.y);
+          }
+      }
+      if (f) fclose(f);
+      if (parent) {
+        parent->getSynth()->valueChangedInternal("osc_1_spectral_morph_amount", 0.9f);
+        fprintf(stderr, "SHOT frames=%d\n", safe->engine_->getWavetable(vital::FxTables::oscSlot(0, true))->numFrames());
+      }
+    });
+    Timer::callAfterDelay(14000, [safe]() mutable {
+      if (safe == nullptr) return;
+      auto* popup = dynamic_cast<OscillatorPopupInterface*>(
+          safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
+      if (popup) {
+        auto sliders = popup->getAllSliders();
+        fprintf(stderr, "SHOT popup amount slider=%f\n", sliders["osc_1_spectral_morph_amount"]->getValue());
+      }
+    });
+    for (int t : { 30000, 40000 })
+      Timer::callAfterDelay(t, [safe]() mutable {
+        if (safe == nullptr) return;
+        SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
+        if (parent)
+          fprintf(stderr, "SHOT connections table_gain=%d\n",
+                  (int)parent->getSynth()->getDestinationConnections("osc_1_table_gain").size());
+      });
   }
   effects_interface_->addListener(this);
   effects_interface_->setOpenGlLock(&open_gl_critical_section_);

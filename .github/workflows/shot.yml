@@ -33,11 +33,28 @@ jobs:
           set +e
           mkdir -p shots
           export LIBGL_ALWAYS_SOFTWARE=1 VIALSYNTH_SHOT=1
+          rm -f /tmp/vs_coords.txt
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -c '
-            standalone/builds/linux/build/vial > app.log 2>&1 &
+            standalone/builds/linux/build/VialSynth > app.log 2>&1 &
             APP=$!
-            for i in $(seq 1 14); do sleep 8; import -window root shots/$i.png 2>/dev/null; done
-            kill $APP' 
+            sleep 15
+            import -window root shots/1.png 2>/dev/null
+            cat /tmp/vs_coords.txt
+            LFO=$(grep "^lfo" /tmp/vs_coords.txt)
+            KNOB=$(grep "^osc_1_table_gain" /tmp/vs_coords.txt)
+            LX=$(echo $LFO | cut -d" " -f2); LY=$(echo $LFO | cut -d" " -f3)
+            KX=$(echo $KNOB | cut -d" " -f2); KY=$(echo $KNOB | cut -d" " -f3)
+            xdotool mousemove $LX $LY; sleep 1
+            xdotool mousedown 1; sleep 0.5
+            for i in 1 2 3 4 5 6 7 8; do
+              xdotool mousemove $((LX + (KX-LX)*i/8)) $((LY + (KY-LY)*i/8)); sleep 0.3
+            done
+            sleep 1; import -window root shots/2.png 2>/dev/null
+            xdotool mouseup 1; sleep 2
+            import -window root shots/3.png 2>/dev/null
+            sleep 30
+            import -window root shots/4.png 2>/dev/null
+            kill $APP'
           tail -20 app.log
       - name: Publish the screenshots to the ci-shots branch
         if: always()
@@ -63,3 +80,4 @@ jobs:
 # run 1795578291
 # run 1795578413
 # run 1795578695
+# run 1795935165
