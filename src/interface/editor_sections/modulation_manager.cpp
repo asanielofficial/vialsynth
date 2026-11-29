@@ -820,6 +820,9 @@ void ModulationManager::modulationDraggedToComponent(Component* component, bool 
 
       temporarily_set_destination_ = destination;
       temporarily_set_synth_slider_ = slider_model_lookup_[name];
+      if (std::getenv("VIALSYNTH_SHOT") != nullptr)
+        fprintf(stderr, "SHOT connecting %s -> %s model=%d\n", current_modulator_->getName().toRawUTF8(), name.c_str(),
+                temporarily_set_synth_slider_ != nullptr);
 
       std::string source_name = current_modulator_->getName().toStdString();
       connectModulation(source_name, name);
@@ -975,6 +978,8 @@ void ModulationManager::modulationWheelMoved(const MouseEvent& e, const MouseWhe
 }
 
 void ModulationManager::endModulationMap() {
+  if (std::getenv("VIALSYNTH_SHOT") != nullptr)
+    fprintf(stderr, "SHOT endModulationMap temp=%d\n", temporarily_set_destination_ != nullptr);
   temporarily_set_destination_ = nullptr;
   temporarily_set_synth_slider_ = nullptr;
   temporarily_set_hover_slider_ = nullptr;

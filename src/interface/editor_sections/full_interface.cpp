@@ -180,8 +180,9 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
         if (safe == nullptr) return;
         SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
         if (parent)
-          fprintf(stderr, "SHOT connections table_gain=%d\n",
-                  (int)parent->getSynth()->getDestinationConnections("osc_1_table_gain").size());
+          fprintf(stderr, "SHOT connections table_gain=%d macro1=%d\n",
+                  (int)parent->getSynth()->getDestinationConnections("osc_1_table_gain").size(),
+                  (int)parent->getSynth()->getSourceConnections("macro_control_1").size());
       });
   }
   effects_interface_->addListener(this);
