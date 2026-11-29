@@ -31,6 +31,9 @@ class OscillatorPopupInterface : public FullInterface, public SynthGuiInterface,
     // Set by the modulation manager while a source is dragged, so the popups can mark where it can go.
     static void setModulationDragActive(bool active) { modulation_drag_active_ = active; }
     static bool isModulationDragActive() { return modulation_drag_active_; }
+    // Whether any of these windows is open. Opening or entering one moves the keyboard focus out of the main
+    // window, which must not end a modulation drag or forget the selected modulation source.
+    static bool anyOpen() { return open_count_ > 0; }
     static Rectangle<int> defaultSize(int kind);
 
     void setCloseCallback(std::function<void()> callback) { close_callback_ = callback; }
@@ -63,6 +66,7 @@ class OscillatorPopupInterface : public FullInterface, public SynthGuiInterface,
     std::unique_ptr<SynthSlider> amount_slider_;
     std::unique_ptr<PopupModulationOverlay> modulation_overlay_;
     static std::atomic<bool> modulation_drag_active_;
+    static std::atomic<int> open_count_;
     int kind_;
     std::map<std::string, float> last_values_;
 
