@@ -18,6 +18,7 @@
 
 #include "default_look_and_feel.h"
 #include "modulation_matrix.h"
+#include "oscillator_popup.h"
 #include "synth_gui_interface.h"
 #include "fonts.h"
 #include "skin.h"
@@ -292,6 +293,10 @@ void ModulationButton::mouseWheelMove(const MouseEvent& e, const MouseWheelDetai
 }
 
 void ModulationButton::focusLost(FocusChangeType cause) {
+  // The small oscillator windows take the keyboard focus when the pointer goes into them. That must not end a
+  // drag towards their knobs, or forget the selected source (their knobs take modulation from it).
+  if (OscillatorPopupInterface::anyOpen())
+    return;
   // Losing focus (a popup, the host) ends a drag that never got its mouse release.
   if (dragging_out_) {
     dragging_out_ = false;

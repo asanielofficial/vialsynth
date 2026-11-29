@@ -55,6 +55,10 @@ jobs:
             import -window root shots/3.png 2>/dev/null
             sleep 60
             import -window root shots/4.png 2>/dev/null
+            xdotool mousemove 875 136 click 1; sleep 3
+            import -window root shots/5.png 2>/dev/null
+            xdotool mousemove 1030 136 click 1; sleep 3
+            import -window root shots/6.png 2>/dev/null
             kill $APP'
           grep SHOT app.log
       - name: Publish the screenshots to the ci-shots branch

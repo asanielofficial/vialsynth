@@ -21,6 +21,7 @@ OscillatorPopupInterface::OscillatorPopupInterface(SynthGuiInterface* main, vita
                                                    const vital::output_map& poly_modulations, const Skin& skin) :
     FullInterface(), SynthGuiInterface(main->getSynth(), false), main_(main), kind_(kind) {
   setModulationForward(main);
+  ++open_count_;
   setOpaque(true);
   setSkinValues(skin, true);
 
@@ -119,8 +120,10 @@ OscillatorPopupInterface::OscillatorPopupInterface(SynthGuiInterface* main, vita
 }
 
 std::atomic<bool> OscillatorPopupInterface::modulation_drag_active_ { false };
+std::atomic<int> OscillatorPopupInterface::open_count_ { 0 };
 
 OscillatorPopupInterface::~OscillatorPopupInterface() {
+  --open_count_;
   stopTimer();
   // The render thread uses the editors below: stop it while this class (and so its overrides) is still alive.
   open_gl_context_.detach();
