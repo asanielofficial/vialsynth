@@ -922,6 +922,10 @@ void ModulationManager::modulationDragged(const MouseEvent& e) {
   // A popup window of an oscillator over the cursor takes the drop (it sits on top of the main window).
   bool over_popup = false;
   SynthSlider* popup_slider = OscillatorPopupInterface::sliderAtScreenPoint(e.getScreenPosition(), over_popup);
+  if (std::getenv("VIALSYNTH_SHOT") != nullptr)
+    fprintf(stderr, "SHOT drag over_popup=%d slider=%s lookup=%d dragging=%d\n", over_popup,
+            popup_slider ? popup_slider->getName().toRawUTF8() : "-",
+            popup_slider ? (int)destination_lookup_.count(popup_slider->getName().toStdString()) : -1, (int)dragging_);
   if (over_popup) {
     component = nullptr;
     if (popup_slider && destination_lookup_.count(popup_slider->getName().toStdString()))
