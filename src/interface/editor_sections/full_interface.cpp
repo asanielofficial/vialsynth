@@ -140,7 +140,8 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       if (safe == nullptr) return;
       SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
       auto* popup = dynamic_cast<OscillatorPopupInterface*>(
-          safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
+          dynamic_cast<DocumentWindow*>(safe->osc_popup_windows_[3].getComponent()) ?
+          dynamic_cast<DocumentWindow*>(safe->osc_popup_windows_[3].getComponent())->getContentComponent() : nullptr);
       FILE* f = fopen("/tmp/vs_coords.txt", "w");
       fprintf(stderr, "SHOT coords popup=%d\n", popup != nullptr);
       auto buttons = safe->getAllModulationButtons();
@@ -160,14 +161,15 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       }
       if (f) fclose(f);
       if (parent) {
-        parent->getSynth()->valueChangedInternal("osc_1_spectral_morph_amount", 0.9f);
+        parent->getSynth()->valueChangedInternal("osc_1_spectral_morph_amount", 0.2f);
         fprintf(stderr, "SHOT frames=%d\n", safe->engine_->getWavetable(vital::FxTables::oscSlot(0, true))->numFrames());
       }
     });
     Timer::callAfterDelay(30000, [safe]() mutable {
       if (safe == nullptr) return;
       auto* popup = dynamic_cast<OscillatorPopupInterface*>(
-          safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
+          dynamic_cast<DocumentWindow*>(safe->osc_popup_windows_[3].getComponent()) ?
+          dynamic_cast<DocumentWindow*>(safe->osc_popup_windows_[3].getComponent())->getContentComponent() : nullptr);
       if (popup) {
         auto sliders = popup->getAllSliders();
         fprintf(stderr, "SHOT popup amount slider=%f\n", sliders["osc_1_spectral_morph_amount"]->getValue());
