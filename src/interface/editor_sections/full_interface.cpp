@@ -135,17 +135,19 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
   effects_interface_->setVisible(false);
   if (std::getenv("VIALSYNTH_SHOT") != nullptr) {   // developer aid for CI screenshots and tests
     Component::SafePointer<FullInterface> safe(this);
-    Timer::callAfterDelay(7000, [safe]() mutable { if (safe != nullptr) safe->showOscillatorWarpEditor(0, 3); });
-    Timer::callAfterDelay(12000, [safe]() mutable {
+    Timer::callAfterDelay(15000, [safe]() mutable { if (safe != nullptr) safe->showOscillatorWarpEditor(0, 3); });
+    Timer::callAfterDelay(25000, [safe]() mutable {
       if (safe == nullptr) return;
       SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
       auto* popup = dynamic_cast<OscillatorPopupInterface*>(
           safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
       FILE* f = fopen("/tmp/vs_coords.txt", "w");
+      fprintf(stderr, "SHOT coords popup=%d\n", popup != nullptr);
       auto buttons = safe->getAllModulationButtons();
       if (f && buttons.count("lfo_1")) {
         Point<int> c = buttons["lfo_1"]->getScreenBounds().getCentre();
         fprintf(f, "lfo %d %d\n", c.x, c.y);
+        fprintf(stderr, "SHOT lfo %d %d\n", c.x, c.y);
       }
       if (f && popup) {
         auto sliders = popup->getAllSliders();
@@ -153,6 +155,7 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
           if (sliders.count(name)) {
             Point<int> c = sliders[name]->getScreenBounds().getCentre();
             fprintf(f, "%s %d %d\n", name, c.x, c.y);
+            fprintf(stderr, "SHOT %s %d %d\n", name, c.x, c.y);
           }
       }
       if (f) fclose(f);
@@ -161,7 +164,7 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
         fprintf(stderr, "SHOT frames=%d\n", safe->engine_->getWavetable(vital::FxTables::oscSlot(0, true))->numFrames());
       }
     });
-    Timer::callAfterDelay(14000, [safe]() mutable {
+    Timer::callAfterDelay(30000, [safe]() mutable {
       if (safe == nullptr) return;
       auto* popup = dynamic_cast<OscillatorPopupInterface*>(
           safe->osc_popup_windows_[3] ? safe->osc_popup_windows_[3]->getChildComponent(0) : nullptr);
@@ -170,7 +173,7 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
         fprintf(stderr, "SHOT popup amount slider=%f\n", sliders["osc_1_spectral_morph_amount"]->getValue());
       }
     });
-    for (int t : { 30000, 40000 })
+    for (int t : { 60000, 80000 })
       Timer::callAfterDelay(t, [safe]() mutable {
         if (safe == nullptr) return;
         SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
