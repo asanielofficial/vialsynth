@@ -175,6 +175,16 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
         fprintf(stderr, "SHOT popup amount slider=%f\n", sliders["osc_1_spectral_morph_amount"]->getValue());
       }
     });
+    for (int t = 5000; t < 400000; t += 1000)
+      Timer::callAfterDelay(t, [safe]() mutable {
+        if (safe == nullptr) return;
+        if (FILE* f = fopen("/tmp/vs_hide", "r")) {
+          fclose(f);
+          remove("/tmp/vs_hide");
+          if (Component* w = safe->osc_popup_windows_[3].getComponent())
+            w->setVisible(false);
+        }
+      });
     for (int t : { 90000, 110000 })
       Timer::callAfterDelay(t, [safe]() mutable {
         if (safe == nullptr) return;

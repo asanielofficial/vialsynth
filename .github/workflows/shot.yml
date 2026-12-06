@@ -59,7 +59,7 @@ jobs:
             import -window root shots/5.png 2>/dev/null
             xdotool mousemove 1030 136 click 1; sleep 3
             import -window root shots/6.png 2>/dev/null
-            xdotool mousemove 1103 136 click 1; sleep 4
+            touch /tmp/vs_hide; sleep 5
             import -window root shots/main.png 2>/dev/null
             xdotool mousemove 535 114 click 1; sleep 3
             import -window root shots/advanced.png 2>/dev/null
