@@ -37,7 +37,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -c '
             standalone/builds/linux/build/VialSynth > app.log 2>&1 &
             APP=$!
-            sleep 7
+            sleep 25
             import -window root shots/main.png 2>/dev/null
             xdotool mousemove 535 114 click 1; sleep 2
             import -window root shots/advanced.png 2>/dev/null
