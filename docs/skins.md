@@ -8,7 +8,7 @@ Open the **ADVANCED** tab and use the skin selector (the **SKIN** box at the bot
 
 ![ADVANCED tab](images/advanced-tab.png)
 
-Use the skin selector. Choosing *Custom* opens the file chooser every time, even
+Choosing *Custom* opens the file chooser every time, even
 when a custom skin is already loaded. It accepts `.vialskin` and the older `.vitalskin` files. VialFX skins load too,
 because the file format is unchanged.
 
