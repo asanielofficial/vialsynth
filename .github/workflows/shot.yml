@@ -37,6 +37,13 @@ jobs:
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -c '
             standalone/builds/linux/build/VialSynth > app.log 2>&1 &
             APP=$!
+            sleep 7
+            import -window root shots/main.png 2>/dev/null
+            xdotool mousemove 535 114 click 1; sleep 2
+            import -window root shots/advanced.png 2>/dev/null
+            xdotool mousemove 344 114 click 1; sleep 2
+            import -window root shots/effects.png 2>/dev/null
+            xdotool mousemove 248 114 click 1
             for i in $(seq 1 60); do [ -s /tmp/vs_coords.txt ] && break; sleep 5; done
             sleep 3
             import -window root shots/1.png 2>/dev/null
