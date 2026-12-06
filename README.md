@@ -9,9 +9,39 @@ VialSynth is a wavetable synthesizer plugin. It is built from GPLv3 synthesizer 
 > plain zips if you prefer to copy the files yourself.
 >
 > **Formats.** VST3 and CLAP for Windows, macOS and Linux, plus an Audio Unit (AU) for macOS, LV2 for Linux and a
-> standalone app for all three. See the [release notes](.github/release-notes/1.3.1.md) for what is in the latest version.
+> standalone app for all three. See the [release notes](.github/release-notes/1.3.2.md) for what is in the latest version.
 
-## What this is
+## Features
+
+- Three wavetable oscillators and a sample oscillator, with a 3D wavetable display and editor.
+- Spectral and Distort table windows for each oscillator: load tables, drag to morph, and modulate their knobs.
+- Two filters, an effects rack, 32 LFOs, 32 envelopes, 16 random LFOs and 8 macros, with point modulation.
+- A skin editor and resizable window; skins load from `.vialskin` and `.vitalskin` files.
+- No account and no web service: VialSynth never connects to a server.
+
+## Install
+
+Use [VialLauncher](https://github.com/asanielofficial/VialLauncher), or unzip a release zip and copy the plugin to its
+folder, then rescan plugins in your DAW:
+
+| Format | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| VST3 | `C:\Program Files\Common Files\VST3` | `/Library/Audio/Plug-Ins/VST3` | `~/.vst3` |
+| CLAP | `C:\Program Files\Common Files\CLAP` | `/Library/Audio/Plug-Ins/CLAP` | `~/.clap` |
+| AU | | `/Library/Audio/Plug-Ins/Components` | |
+| LV2 | | | `~/.lv2` |
+
+The standalone app needs no installation. The builds are unsigned: on Windows choose More info > Run anyway, on
+macOS right-click and choose Open the first time (or `xattr -dr com.apple.quarantine <file>`).
+
+## Documentation
+
+- [Using VialSynth](docs/using.md)
+- [Skins and the skin editor](docs/skins.md)
+- [Building from source](docs/building.md)
+- [Release notes](.github/release-notes/)
+
+## How it relates to VialFX
 
 VialSynth starts from VialFX's tree and turns it back into a synth:
 
@@ -25,34 +55,6 @@ VialSynth starts from VialFX's tree and turns it back into a synth:
 - **Sign-in is compiled out** (`NO_AUTH=1` in every plugin and standalone build file), and the web-service
   addresses in the source are empty, so builds do not contact any server.
 - The effect plugin target (`effects/`) is not part of this repository. It lives on in VialFX.
-
-## Skin editor bins
-
-The skin editor groups the interface into bins. They now describe the synth rather than the effect plugin:
-
-| Bin | Covers |
-| --- | --- |
-| Global | the base skin |
-| Header | logo, header |
-| Oscillators | the three wavetable oscillators and the sample oscillator together |
-| Oscillators 1-3 | sub-bin: the three wavetable oscillators (they share one skin section) |
-| Sample | sub-bin: the sample oscillator |
-| Filters | filters 1 and 2, effects filter |
-| Envelopes | envelopes |
-| LFO / Random | LFOs, random LFOs |
-| Voice / MIDI | voice, macros, keyboard |
-| Effects | all effect modules together |
-| Chorus, Compressor, Delay, Distortion, Equalizer, Filter, Flanger, Phaser, Reverb | sub-bins, one per effect |
-| Matrix / Mod | modulation drag and drop, modulation matrix |
-| Browser | preset and popup browsers |
-| Overlays / Advanced | overlays, the ADVANCED tab, the wavetable editor |
-
-The three wavetable oscillators share a single skin section, so they are skinned together. Giving each its own bin
-would need new section overrides, which changes the skin file format.
-
-The skin file format is unchanged, so VialFX skins still load. The overrides for VialFX's extra effect modules
-(Morph, Pitch Shifter, Utility, Freq Shifter, Vibrato, Tremolo) stay in the format but have no bin here, because
-VialSynth has no such sections.
 
 ## Known gaps
 
@@ -78,15 +80,8 @@ VialSynth has no such sections.
 
 ## Building
 
-### Linux (VST3)
-
-```
-sudo apt-get install build-essential pkg-config libasound2-dev libjack-jackd2-dev libfreetype6-dev libgl1-mesa-dev \
-  libcurl4-openssl-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev
-make vst3 CONFIG=Release
-```
-
-`make vst3` runs the build in `plugin/builds/linux_vst`; the result is under `plugin/builds/linux_vst/build/`.
+See [docs/building.md](docs/building.md). On Linux: `make vst3 CONFIG=Release` after installing the dependencies listed
+there.
 
 ## Acknowledgements
 
