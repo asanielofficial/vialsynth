@@ -1,8 +1,14 @@
 # Using VialSynth
 
+![Main window](images/main-window.png)
+
+The **VOICE** tab holds the oscillators, filters, envelopes, LFOs and random sources; **EFFECTS** and **MATRIX** have the effects rack and modulation matrix, and **ADVANCED** has voice, oversampling, unison and display settings.
+
 ## Oscillator windows
 
 The Spectral and Distort table windows open from the oscillator section as small windows of their own.
+
+![Spectral table window](images/oscillator-window.png)
 
 - **Load a wavetable** from the menu, or drop an audio file or a `.vitaltable` onto the 3D display.
 - **Drag the display** to move the mode's amount; the bar under it shows the value.
