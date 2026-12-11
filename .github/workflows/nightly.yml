@@ -1,7 +1,7 @@
 name: Nightly release
 
-# Run on request (Actions tab > Nightly release > Run workflow). Publishes the newest main commit's Linux, macOS and Windows VST3 builds as the "nightly" pre-release.
-# It reuses the artifacts of the Build VialSynth workflow, so it only publishes a commit that built everywhere.
+# Run on request (Actions tab > Nightly release > Run workflow). Builds the newest main commit on all three platforms,
+# then publishes every format (VST3, CLAP, standalone, plus the macOS AU and Linux LV2) as the "nightly" pre-release.
 on:
   workflow_dispatch:
 
@@ -10,7 +10,11 @@ permissions:
   actions: read
 
 jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
   nightly:
+    needs: build
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     env:
@@ -21,6 +25,10 @@ jobs:
         with:
           ref: main
 
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+
       - name: Collect the builds of the latest main commit
         run: |
           set -e
@@ -28,13 +36,7 @@ jobs:
           short=$(git rev-parse --short HEAD)
           echo "sha=$sha" >> "$GITHUB_ENV"
           echo "short=$short" >> "$GITHUB_ENV"
-          id=$(gh api "repos/$REPO/actions/workflows/build.yml/runs?head_sha=$sha&status=success&per_page=1" --jq '.workflow_runs[0].id')
-          if [ -z "$id" ] || [ "$id" = "null" ]; then
-            echo "::error::No successful Build VialSynth run for $short yet; not publishing."
-            exit 1
-          fi
-          mkdir -p art out
-          gh run download "$id" --repo "$REPO" -D art
+          mkdir -p out
           ls art
           for os in linux macos windows; do
             (cd "art/VialSynth-$os-vst3" && zip -qr "../../out/VialSynth-nightly-$(date -u +%Y%m%d)-$short-$os-vst3.zip" .)
@@ -55,4 +57,4 @@ jobs:
           gh release delete nightly --repo "$REPO" --cleanup-tag --yes || true
           gh release create nightly out/* --repo "$REPO" --prerelease --target "$sha" \
             --title "Nightly $(date -u +%Y-%m-%d) ($short)" \
-            --notes "Automatic build of main at $short for Linux, macOS and Windows (VST3 and CLAP), a macOS AU and a Linux LV2. Unsigned builds for testing."
+            --notes "Automatic build of main at $short: VST3, CLAP and standalone for Windows, macOS and Linux, plus a macOS AU and a Linux LV2. Unsigned builds for testing. Install with VialLauncher or unzip by hand (see the README)."
