@@ -186,14 +186,12 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       SynthBase* synth = parent->getSynth();
       synth->getEngine()->noteOn(48, 1.0f, 0, 0);
       auto render = [&](const char* label) {
-        AudioSampleBuffer buf(2, 256);
         double e = 0.0; float peak = 0.0f;
         for (int b = 0; b < 400; ++b) {
-          buf.clear();
-          synth->processAudio(&buf, 2, 256, 0);
+          synth->getEngine()->process(256);
           if (b >= 100) {
-            const float* l = buf.getReadPointer(0);
-            for (int i = 0; i < 256; ++i) { e += l[i] * l[i]; peak = std::max(peak, std::fabs(l[i])); }
+            const vital::poly_float* out = synth->getEngine()->output(0)->buffer;
+            for (int i = 0; i < 256; ++i) { float l = out[i][0]; e += l * l; peak = std::max(peak, std::fabs(l)); }
           }
         }
         fprintf(stderr, "SHOT uc %s rms=%.5f peak=%.5f\n", label, std::sqrt(e / (300 * 256)), peak);
