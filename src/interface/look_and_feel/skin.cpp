@@ -54,6 +54,7 @@ namespace {
     "Vibrato",
     "Tremolo",
     "Resonator",
+    "Ultracomb",
     "Modulation Drag Drop",
     "Modulation Matrix",
     "Preset Browser",

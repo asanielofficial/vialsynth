@@ -81,6 +81,7 @@ namespace {
     { "pitch_shifter_", "Pitch Shifter" },
     { "tremolo_", "Tremolo" },
     { "resonator_", "Resonator" },
+    { "ultracomb_", "Ultracomb" },
     { "vibrato_", "Vibrato" },
     { "utility_", "Utility" },
     { "morph_", "Morph" },

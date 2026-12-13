@@ -11,6 +11,8 @@ VialSynth is a wavetable synthesizer plugin. It is built from GPLv3 synthesizer 
 > **Formats.** VST3 and CLAP for Windows, macOS and Linux, plus an Audio Unit (AU) for macOS, LV2 for Linux and a
 > standalone app for all three. See the [release notes](.github/release-notes/1.3.2.md) for what is in the latest version.
 
+![VialSynth main window](docs/images/main-window.png)
+
 ## Features
 
 - Three wavetable oscillators and a sample oscillator, with a 3D wavetable display and editor.
