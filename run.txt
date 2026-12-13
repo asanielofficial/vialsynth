@@ -1,0 +1,401 @@
+Started validating: /home/runner/work/vialsynth/vialsynth/plugin/builds/linux_vst/build/VialSynth.vst3
+Random seed: 0x3264213
+Validation started
+Strictness level: 5
+-----------------------------------------------------------------
+Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/vialsynth/vialsynth/plugin/builds/linux_vst/build/VialSynth.vst3...
+JUCE v6.0.5
+Num plugins found: 1
+
+Testing plugin: VST3-VialSynth-ffbc7680-436dbb48
+Vial Audio: VialSynth v1.0.6
+Completed tests in pluginval / Scan for plugins located in: /home/runner/work/vialsynth/vialsynth/plugin/builds/linux_vst/build/VialSynth.vst3
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open plugin (cold)...
+Completed tests in pluginval / Open plugin (cold)
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open plugin (warm)...
+Running tests 1 times
+Completed tests in pluginval / Open plugin (warm)
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin info...
+
+Plugin name: VialSynth
+Alternative names: VialSynth
+SupportsDoublePrecision: no
+Reported latency: 0
+Reported taillength: 0
+Completed tests in pluginval / Plugin info
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin programs...
+Num programs: 0
+All program names checked
+Completed tests in pluginval / Plugin programs
+-----------------------------------------------------------------
+Starting tests in: pluginval / Editor...
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+Completed tests in pluginval / Editor
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open editor whilst processing...
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+Completed tests in pluginval / Open editor whilst processing
+-----------------------------------------------------------------
+Starting tests in: pluginval / Audio processing...
+Testing with sample rate [44100] and block size [64]
+Testing with sample rate [44100] and block size [128]
+Testing with sample rate [44100] and block size [256]
+Testing with sample rate [44100] and block size [512]
+Testing with sample rate [44100] and block size [1024]
+Testing with sample rate [48000] and block size [64]
+Testing with sample rate [48000] and block size [128]
+Testing with sample rate [48000] and block size [256]
+Testing with sample rate [48000] and block size [512]
+Testing with sample rate [48000] and block size [1024]
+Testing with sample rate [96000] and block size [64]
+Testing with sample rate [96000] and block size [128]
+Testing with sample rate [96000] and block size [256]
+Testing with sample rate [96000] and block size [512]
+Testing with sample rate [96000] and block size [1024]
+Completed tests in pluginval / Audio processing
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin state...
+Completed tests in pluginval / Plugin state
+-----------------------------------------------------------------
+Starting tests in: pluginval / Automation...
+Testing with sample rate [44100] and block size [64] and sub-block size [32]
+Testing with sample rate [44100] and block size [128] and sub-block size [32]
+Testing with sample rate [44100] and block size [256] and sub-block size [32]
+Testing with sample rate [44100] and block size [512] and sub-block size [32]
+Testing with sample rate [44100] and block size [1024] and sub-block size [32]
+Testing with sample rate [48000] and block size [64] and sub-block size [32]
+Testing with sample rate [48000] and block size [128] and sub-block size [32]
+Testing with sample rate [48000] and block size [256] and sub-block size [32]
+Testing with sample rate [48000] and block size [512] and sub-block size [32]
+Testing with sample rate [48000] and block size [1024] and sub-block size [32]
+Testing with sample rate [96000] and block size [64] and sub-block size [32]
+Testing with sample rate [96000] and block size [128] and sub-block size [32]
+Testing with sample rate [96000] and block size [256] and sub-block size [32]
+Testing with sample rate [96000] and block size [512] and sub-block size [32]
+Testing with sample rate [96000] and block size [1024] and sub-block size [32]
+Completed tests in pluginval / Automation
+-----------------------------------------------------------------
+Starting tests in: pluginval / Editor Automation...
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+JUCE Assertion failure in juce_LookAndFeel.cpp:85
+SHOT uc off rms=0.00289 peak=0.00588
+SHOT uc on_default rms=0.00238 peak=0.00824
+SHOT uc on_flanging0.3 rms=0.00231 peak=0.00705
+SHOT uc on_mult4 rms=0.00270 peak=0.00661
+SHOT uc off_again rms=0.00289 peak=0.00588
+SHOT uc control_distortion rms=0.00939 peak=0.01148
+SHOT uc rate=96000
+[xcb] Unknown request in queue while dequeuing
+[xcb] You called XInitThreads, this is not your fault
+[xcb] Aborting, sorry about that.
+*** Leaked objects detected: 1 instance(s) of class ResizableBorderComponent
+pluginval: ../../src/xcb_io.c:175: dequeue_pending_request: Assertion `!xcb_xlib_unknown_req_in_deq' failed.
+JUCE Assertion failure in juce_LeakedObjectDetector.h:92
+timeout: the monitored command dumped core
+pluginval/gdb exit: 0
+--- debug log ---
+22:12:53  SynthBase: creating engine
+22:13:06  SynthBase: engine created
+22:13:31  SynthPlugin: constructing
+22:13:31  SynthPlugin: constructed
+22:13:32  SynthBase: creating engine
+22:13:44  SynthBase: engine created
+22:14:10  SynthPlugin: constructing
+22:14:10  SynthPlugin: constructed
+22:14:11  SynthBase: creating engine
+22:14:23  SynthBase: engine created
+22:14:48  SynthPlugin: constructing
+22:14:48  SynthPlugin: constructed
+22:14:49  createEditor
+22:14:52  FullInterface: setAllValues
+22:14:52  FullInterface: setAllValues done
+22:14:57  FullInterface: constructed
+22:14:59  createEditor
+22:15:02  FullInterface: setAllValues
+22:15:02  FullInterface: setAllValues done
+22:15:06  FullInterface: constructed
+22:15:08  createEditor
+22:15:11  FullInterface: setAllValues
+22:15:11  FullInterface: setAllValues done
+22:15:16  FullInterface: constructed
+22:15:19  createEditor
+22:15:22  FullInterface: setAllValues
+22:15:22  FullInterface: setAllValues done
+22:15:27  FullInterface: constructed
+22:15:29  createEditor
+22:15:32  FullInterface: setAllValues
+22:15:32  FullInterface: setAllValues done
+22:15:36  FullInterface: constructed
+22:15:39  createEditor
+22:15:42  FullInterface: setAllValues
+22:15:42  FullInterface: setAllValues done
+22:15:47  FullInterface: constructed
+22:15:49  createEditor
+22:15:52  FullInterface: setAllValues
+22:15:52  FullInterface: setAllValues done
+22:15:56  FullInterface: constructed
+22:15:59  createEditor
+22:16:01  FullInterface: setAllValues
+22:16:02  FullInterface: setAllValues done
+22:16:06  FullInterface: constructed
+22:16:12  setStateInformation 1681349 bytes
+22:16:18  setStateInformation: engine state loaded
+22:16:18  setStateInformation: done
+22:16:20  createEditor
+22:16:23  FullInterface: setAllValues
+22:16:23  FullInterface: setAllValues done
+22:16:27  FullInterface: constructed
+22:16:29  createEditor
+22:16:32  FullInterface: setAllValues
+22:16:32  FullInterface: setAllValues done
+22:16:37  FullInterface: constructed
+22:17:40  OpenGL context created
+22:17:40    gl init oscillator 1: 57.275 ms (own 35.158, 6 parts)
+22:17:40    gl init FILTER 2: 84.224 ms (own 84.198, 53 parts)
+22:17:40    gl init synthesis: 90.179 ms (own 0, 0 parts)
+22:17:40    gl init container: 207.608 ms (own 0.008, 1 parts)
+22:17:40    gl init effects: 213.403 ms (own 0.024, 1 parts)
+22:17:40    gl init modulation: 47.694 ms (own 0.001, 0 parts)
+22:17:40    gl init MODULATION MATRIX: 44.062 ms (own 16.419, 142 parts)
+22:17:40    gl init full_interface: 707.977 ms (own 0, 0 parts)
+22:17:40  OpenGL components initialised
