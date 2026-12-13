@@ -175,6 +175,10 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
         fprintf(stderr, "SHOT popup amount slider=%f\n", sliders["osc_1_spectral_morph_amount"]->getValue());
       }
     });
+    Timer::callAfterDelay(30000, [safe]() mutable {
+      if (safe != nullptr && safe->effects_interface_)
+        safe->effects_interface_->addEffectRequested(vital::constants::kUltracomb);
+    });
     for (int t = 5000; t < 400000; t += 1000)
       Timer::callAfterDelay(t, [safe]() mutable {
         if (safe == nullptr) return;
