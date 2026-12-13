@@ -85,19 +85,22 @@ namespace vital {
   }
 
   Ultracomb::Ultracomb() : Processor(kNumInputs, kNumOutputs) {
+    // No memory yet: the synth holds many copies of every effect, and the delay lines are large. They are allocated
+    // when the effect first runs (see processWithInput) and freed when it is switched off.
     for (bool& active : stage_active_)
       active = false;
-    allocate(getSampleRate() > 0 ? getSampleRate() : 44100);
   }
 
   void Ultracomb::allocate(int sample_rate) {
     if (sample_rate == allocated_rate_)
       return;
     allocated_rate_ = sample_rate;
-    const int length = static_cast<int>(std::ceil(kMaxDelaySeconds * sample_rate)) + 8;
     for (Channel& channel : channels_) {
       channel.stages.assign(kMaxStages, Stage());
-      for (Stage& stage : channel.stages) {
+      for (int s = 0; s < kMaxStages; ++s) {
+        // Later stages never need the whole range (see stageDelay), so their lines are shorter.
+        const int length = static_cast<int>(std::ceil(stageDelay(kMaxDelaySeconds, s) * sample_rate)) + 8;
+        Stage& stage = channel.stages[s];
         stage.wet.resize(length);
         stage.dry.resize(length);
         stage.hilbert.setQuality(kUcHilbertQuality);
@@ -110,8 +113,18 @@ namespace vital {
 
   void Ultracomb::setSampleRate(int sample_rate) {
     Processor::setSampleRate(sample_rate);
-    allocate(sample_rate);
+    if (allocated_rate_ != sample_rate)
+      release();   // reallocated at the new rate when the effect runs
     hardReset();   // a new prepare starts from silence
+  }
+
+  void Ultracomb::release() {
+    for (Channel& channel : channels_)
+      std::vector<Stage>().swap(channel.stages);
+    allocated_rate_ = 0;
+    for (bool& active : stage_active_)
+      active = false;
+    first_block_ = true;
   }
 
   void Ultracomb::hardReset() {
@@ -159,6 +172,8 @@ namespace vital {
 
   void Ultracomb::processWithInput(const poly_float* audio_in, int num_samples) {
     poly_float* audio_out = output(kAudioOut)->buffer;
+    if (allocated_rate_ != getSampleRate() || channels_[0].stages.empty())
+      allocate(getSampleRate() > 0 ? getSampleRate() : 44100);
     const float sample_rate = static_cast<float>(getSampleRate());
     const float two_pi = 2.0f * kUcPi;
 

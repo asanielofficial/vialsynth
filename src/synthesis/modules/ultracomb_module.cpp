@@ -33,8 +33,10 @@ namespace vital {
   void UltracombModule::enable(bool enable) {
     SynthModule::enable(enable);
     process(1);
-    if (!enable)
+    if (!enable) {
       ultracomb_->hardReset();
+      ultracomb_->release();
+    }
   }
 
   void UltracombModule::setSampleRate(int sample_rate) {

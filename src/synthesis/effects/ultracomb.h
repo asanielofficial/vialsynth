@@ -50,6 +50,8 @@ namespace vital {
       void processWithInput(const poly_float* audio_in, int num_samples) override;
       void setSampleRate(int sample_rate) override;
       void hardReset() override;
+      // Frees the delay memory (a switched-off effect keeps none); it is allocated again when the effect runs.
+      void release();
 
       // All-pass centre frequency and Q for a Phasing position (0..1); shared with the editor's display.
       static void phasingToAllpass(float phasing, float sample_rate, float& frequency, float& q);
