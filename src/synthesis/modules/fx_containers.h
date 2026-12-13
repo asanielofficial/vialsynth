@@ -81,7 +81,7 @@ namespace vital {
       bool keep[kMaxFxChainEntries + 8] = {};
       int tokens[kMaxFxChainEntries + 8];
       count = std::min(count, kMaxFxChainEntries);
-      bool effect_used[16 * kMaxEffectInstances] = {};
+      bool effect_used[constants::kNumEffects * kMaxEffectInstances] = {};
       bool bin_used[kMaxFxBins] = {};
       bool split_used[kMaxParallelSplits] = {};
       Frame stack[kMaxFxNesting + 1];
@@ -96,7 +96,7 @@ namespace vital {
         tokens[i] = token;
         if (isEffect(token)) {
           int id = (token - 1) & (kMinimizedFlag - 1);
-          if (id < effect_pool_size && id < 16 * kMaxEffectInstances && !effect_used[id]) {
+          if (id < effect_pool_size && id < constants::kNumEffects * kMaxEffectInstances && !effect_used[id]) {
             effect_used[id] = true;
             keep[i] = true;
           }
