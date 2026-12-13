@@ -144,6 +144,7 @@ namespace vital {
       kVibrato,
       kTremolo,
       kResonator,
+      kUltracomb,
       kNumEffects
     };
 
