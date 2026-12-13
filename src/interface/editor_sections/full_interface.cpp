@@ -179,6 +179,10 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       if (safe != nullptr && safe->effects_interface_)
         safe->effects_interface_->addEffectRequested(vital::constants::kUltracomb);
     });
+    Timer::callAfterDelay(31000, [safe]() mutable {
+      if (safe != nullptr && safe->effects_interface_)
+        safe->effects_interface_->addEffectRequested(vital::constants::kDistortion);
+    });
     Timer::callAfterDelay(34000, [safe]() mutable {
       if (safe == nullptr) return;
       SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
@@ -205,6 +209,12 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       synth->valueChangedInternal("ultracomb_flanging", 0.15f);
       synth->valueChangedInternal("ultracomb_multiplier", 4.0f);
       render("on_mult4");
+      synth->valueChangedInternal("ultracomb_on", 0.0f);
+      render("off_again");
+      synth->valueChangedInternal("distortion_on", 1.0f);
+      synth->valueChangedInternal("distortion_drive", 20.0f);
+      render("control_distortion");
+      fprintf(stderr, "SHOT uc rate=%d\n", synth->getEngine()->getSampleRate());
     });
     for (int t = 5000; t < 400000; t += 1000)
       Timer::callAfterDelay(t, [safe]() mutable {
