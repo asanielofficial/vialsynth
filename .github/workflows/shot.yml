@@ -27,7 +27,7 @@ jobs:
           set +e
           make -k -j"$(nproc)" -C standalone/builds/linux CONFIG=Debug AR=gcc-ar \
             SIMDFLAGS="-msse2" GLFLAGS="" BUILD_DATE="$(date +'%Y %m %d %H %M')" > build.log 2>&1
-          echo "make exit: $?"; grep -E "error:" build.log | head -20; ls standalone/builds/linux/build
+          echo "make exit: $?"; grep -E "error:|undefined reference|multiple definition" build.log | head -20; ls standalone/builds/linux/build
       - name: Run it and take screenshots
         run: |
           set +e
