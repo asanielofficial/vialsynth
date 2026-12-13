@@ -179,6 +179,35 @@ FullInterface::FullInterface(SynthGuiData* synth_data) : SynthSection("full_inte
       if (safe != nullptr && safe->effects_interface_)
         safe->effects_interface_->addEffectRequested(vital::constants::kUltracomb);
     });
+    Timer::callAfterDelay(34000, [safe]() mutable {
+      if (safe == nullptr) return;
+      SynthGuiInterface* parent = safe->findParentComponentOfClass<SynthGuiInterface>();
+      if (parent == nullptr) { fprintf(stderr, "SHOT uc noparent\n"); return; }
+      SynthBase* synth = parent->getSynth();
+      synth->getEngine()->noteOn(48, 1.0f, 0, 0);
+      auto render = [&](const char* label) {
+        AudioSampleBuffer buf(2, 256);
+        double e = 0.0; float peak = 0.0f;
+        for (int b = 0; b < 400; ++b) {
+          buf.clear();
+          synth->processAudio(&buf, 2, 256, 0);
+          if (b >= 100) {
+            const float* l = buf.getReadPointer(0);
+            for (int i = 0; i < 256; ++i) { e += l[i] * l[i]; peak = std::max(peak, std::fabs(l[i])); }
+          }
+        }
+        fprintf(stderr, "SHOT uc %s rms=%.5f peak=%.5f\n", label, std::sqrt(e / (300 * 256)), peak);
+      };
+      synth->valueChangedInternal("ultracomb_on", 0.0f);
+      render("off");
+      synth->valueChangedInternal("ultracomb_on", 1.0f);
+      render("on_default");
+      synth->valueChangedInternal("ultracomb_flanging", 0.3f);
+      render("on_flanging0.3");
+      synth->valueChangedInternal("ultracomb_flanging", 0.15f);
+      synth->valueChangedInternal("ultracomb_multiplier", 4.0f);
+      render("on_mult4");
+    });
     for (int t = 5000; t < 400000; t += 1000)
       Timer::callAfterDelay(t, [safe]() mutable {
         if (safe == nullptr) return;
