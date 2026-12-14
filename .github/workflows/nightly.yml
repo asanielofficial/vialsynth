@@ -49,6 +49,8 @@ jobs:
           done
           (cd art/VialSynth-linux-lv2 && zip -qr "../../out/VialSynth-nightly-$(date -u +%Y%m%d)-$short-linux-lv2.zip" .)
           (cd art/VialSynth-macos-au && zip -qr "../../out/VialSynth-nightly-$(date -u +%Y%m%d)-$short-macos-au.zip" .)
+          # effects.json lists the plugins in this release (read by VialLauncher).
+          python3 .github/scripts/effects_manifest.py out/effects.json art/VialSynth-*
           ls -l out
 
       - name: Publish the nightly pre-release
