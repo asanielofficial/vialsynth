@@ -49,7 +49,7 @@
 #include "resonator_section.h"
 #include "resonator_settings_panel.h"
 #include "tremolo_section.h"
-#include "ultracomb_section.h"
+#include "../../generated/vial_effects/effect_ui_includes.inc"
 #include "utility_section.h"
 #include "vibrato_section.h"
 #include "spectral_warp_editor.h"
@@ -65,6 +65,8 @@
 #include "synth_constants.h"
 #include "synth_gui_interface.h"
 #include "synth_section.h"
+#include "../../../third_party/vial-effects/loader/pack_registry.h"
+#include "../../common/pack_host.h"
 #include "text_look_and_feel.h"
 
 #include <algorithm>
@@ -78,17 +80,44 @@ namespace fx_ui {
   constexpr int kMaxInstances = vital::kMaxEffectInstances;
   constexpr int kPoolSize = kNumTypes * kMaxInstances;
 
+  // The generic pack effects take the name of the pack that sits in them; empty ones cannot be added.
+  inline const vial_packs::Pack* packOfType(int type) {
+    return type >= vital::constants::kPack1 ? vial_packs::Registry::get().slot(type - vital::constants::kPack1) : nullptr;
+  }
+
+  inline bool typeAvailable(int type) {
+    return type < vital::constants::kPack1 || packOfType(type) != nullptr;
+  }
+
   inline std::string typeTitle(int type) {
+    if (const vial_packs::Pack* pack = packOfType(type)) {
+      std::string title = pack->title;
+      std::transform(title.begin(), title.end(), title.begin(), [](unsigned char c) { return std::toupper(c); });
+      return title;
+    }
+    if (type >= vital::constants::kPack1) {   // a pack that a loaded preset needs and that is not installed
+      std::string missing = vial_packs::Registry::get().missingId(type - vital::constants::kPack1);
+      if (!missing.empty()) {
+        std::transform(missing.begin(), missing.end(), missing.begin(), [](unsigned char c) { return std::toupper(c); });
+        return "MISSING: " + missing;
+      }
+    }
     static const char* kTitles[kNumTypes] = { "CHORUS", "COMPRESSOR", "DELAY", "DISTORTION", "EQ", "FILTER",
                                               "FLANGER", "PHASER", "REVERB", "MORPH", "PITCH SHIFTER", "UTILITY",
-                                              "FREQ SHIFTER", "VIBRATO", "TREMOLO", "RESONATOR", "ULTRACOMB" };
+                                              "FREQ SHIFTER", "VIBRATO", "TREMOLO", "RESONATOR",
+#include "../../generated/vial_effects/effect_titles.inc"
+                                              };
     return kTitles[type];
   }
 
   inline std::string typeMenuName(int type) {
+    if (const vial_packs::Pack* pack = packOfType(type))
+      return pack->name;
     static const char* kNames[kNumTypes] = { "Chorus", "Compressor", "Delay", "Distortion", "EQ", "Filter",
                                              "Flanger", "Phaser", "Reverb", "Morph", "Pitch Shifter", "Utility",
-                                             "Freq Shifter", "Vibrato", "Tremolo", "Resonator", "Ultracomb" };
+                                             "Freq Shifter", "Vibrato", "Tremolo", "Resonator",
+#include "../../generated/vial_effects/effect_names.inc"
+                                             };
     return kNames[type];
   }
 
@@ -175,22 +204,6 @@ namespace fx_ui {
     return stroked;
   }
 
-  // A flat response with evenly spaced notches: the comb.
-  inline Path ultracombIcon() {
-    Path path;
-    path.startNewSubPath(0.0f, 0.25f);
-    for (int i = 0; i < 4; ++i) {
-      float x = i * 0.25f;
-      path.lineTo(x + 0.06f, 0.25f);
-      path.lineTo(x + 0.125f, 0.8f);
-      path.lineTo(x + 0.19f, 0.25f);
-      path.lineTo(x + 0.25f, 0.25f);
-    }
-    Path stroked;
-    PathStrokeType(0.1f).createStrokedPath(stroked, path);
-    return stroked;
-  }
-
   inline Path typeIcon(int type) {
     switch (type) {
       case vital::constants::kChorus: return Paths::chorus();
@@ -209,7 +222,7 @@ namespace fx_ui {
       case vital::constants::kVibrato: return vibratoIcon();
       case vital::constants::kTremolo: return tremoloIcon();
       case vital::constants::kResonator: return resonatorIcon();
-      case vital::constants::kUltracomb: return ultracombIcon();
+#include "../../generated/vial_effects/effect_icon_cases.inc"
       default: return Path();
     }
   }
@@ -336,9 +349,7 @@ class FxEffectSlot : public SynthSection, public Value::Listener {
           section_ = std::move(resonator);
           break;
         }
-        case vital::constants::kUltracomb:
-          section_ = std::make_unique<UltracombSection>(title, id);
-          break;
+#include "../../generated/vial_effects/effect_ui_cases.inc"
         default:
           section_ = std::make_unique<ReverbSection>(title, id, mono_modulations);
           break;
@@ -1092,15 +1103,38 @@ class FxEffectList : public SynthSection, public ScrollBar::Listener {
         return;
       }
       PopupItems options;
-      for (int type = 0; type < fx_ui::kNumTypes; ++type)
-        options.addItem(type + 1, fx_ui::typeMenuName(type));
+      for (int type = 0; type < fx_ui::kNumTypes; ++type) {
+        if (fx_ui::typeAvailable(type))
+          options.addItem(type + 1, fx_ui::typeMenuName(type));
+      }
       options.addItem(-1, "");
       options.addItem(fx_ui::kNumTypes + 1, "Parallel Split");
+      options.addItem(-1, "");
+      options.addItem(kRescanPacksId, "Rescan effect packs");
       showPopupSelector(this, Point<int>(add_button_->getX(), add_button_->getBottom()), options,
                         [this](int selection) {
+                          if (selection == kRescanPacksId) {
+                            rescanEffectPacks();
+                            return;
+                          }
                           for (Listener* listener : listeners_)
                             listener->addEffectRequested(selection - 1);
                         });
+    }
+
+    enum { kRescanPacksId = 100000 };
+
+    // "Rescan effect packs": looks at the pack folders again and tells what it found. See Registry::rescan for what applies
+    // right away (a pack whose library failed to open) and what needs a restart of the host.
+    void rescanEffectPacks() {
+      std::vector<std::string> notes = vial_packs::Registry::get().rescan(vial_packs::defaultFolders(), VIAL_PACK_HOST_NAME,
+                                                                       VIAL_PACK_HOST_VERSION);
+      String text;
+      for (const std::string& note : notes)
+        text += String(note) + "\n";
+      if (text.isEmpty())
+        text = "No changes. The effect packs found when the plugin started are up to date.";
+      AlertWindow::showMessageBoxAsync(AlertWindow::InfoIcon, "Effect packs", text);
     }
 
     void visibleAreaChanged(int position) {

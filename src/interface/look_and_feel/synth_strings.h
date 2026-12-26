@@ -195,7 +195,7 @@ namespace strings {
     "vibrato",
     "tremolo",
     "resonator",
-    "ultracomb"
+#include "../../generated/vial_effects/effect_ids.inc"
   };
 
   const std::string kSyncedFrequencyNames[] = {
@@ -314,7 +314,7 @@ namespace strings {
     "VIBRATO",
     "TREMOLO",
     "RESONATOR",
-    "ULTRACOMB",
+#include "../../generated/vial_effects/effect_titles.inc"
   };
 
   const std::string kDestinationMenuNames[vital::constants::kNumSourceDestinations + vital::constants::kNumEffects] = {
@@ -339,7 +339,7 @@ namespace strings {
     "Vibrato",
     "Tremolo",
     "Resonator",
-    "Ultracomb",
+#include "../../generated/vial_effects/effect_names.inc"
   };
 
   const std::string kRateUnitNames[] = {

@@ -54,7 +54,7 @@ namespace {
     "Vibrato",
     "Tremolo",
     "Resonator",
-    "Ultracomb",
+#include "../../generated/vial_effects/effect_skin_names.inc"
     "Modulation Drag Drop",
     "Modulation Matrix",
     "Preset Browser",

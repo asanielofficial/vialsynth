@@ -81,7 +81,7 @@ namespace {
     { "pitch_shifter_", "Pitch Shifter" },
     { "tremolo_", "Tremolo" },
     { "resonator_", "Resonator" },
-    { "ultracomb_", "Ultracomb" },
+#include "../../generated/vial_effects/effect_mod_prefixes.inc"
     { "vibrato_", "Vibrato" },
     { "utility_", "Utility" },
     { "morph_", "Morph" },

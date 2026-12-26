@@ -157,7 +157,27 @@ static const unsigned char temp_binary_data_3[] =
 "Vibrato\":null,\"Voice\":null,\"Wavetable Editor\":{\"Label Rounding\":12.0,\"Lighten Screen\":\"19ffffff\",\"Popup Selector Backgro"
 "und\":\"ff14181b\",\"Text Component Offset\":0.0,\"UI Button\":\"ff2c3033\",\"UI Button Hover\":\"ff3e4245\",\"UI Button Press\":\"ff1d2"
 "125\",\"UI Button Text\":\"ff64ff94\",\"Widget Accent 1\":\"bbffffff\",\"Widget Accent 2\":\"11ffffff\",\"Widget Center Line\":\"ff88ffb"
-"0\",\"Widget Primary Disabled\":\"ff848789\",\"Widget Secondary Disabled\":\"66848789\"}},\"synth_version\":65542}";
+"0\",\"Widget Primary Disabled\":\"ff848789\",\"Widget Secondary Disabled\":\"66848789\"},\"Ultracomb\":{\"Power Button On\":\"ff6d8cf0"
+"\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget "
+"Primary Disabled\":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\",\"Widget Secondary Disabled\""
+":\"ff4c4c4c\"},\"Pack1\":{\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":"
+"\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Se"
+"condary 2\":\"669bb0ff\",\"Widget Secondary Disabled\":\"ff4c4c4c\"},\"Pack2\":{\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"ff6d8c"
+"f0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\":\"ff6"
+"66666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\",\"Widget Secondary Disabled\":\"ff4c4c4c\"},\"Pack3\":{"
+"\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Pri"
+"mary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\","
+"\"Widget Secondary Disabled\":\"ff4c4c4c\"},\"Pack4\":{\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Cente"
+"r\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\":\"ff666666\",\"Widget Seconda"
+"ry 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\",\"Widget Secondary Disabled\":\"ff4c4c4c\"},\"Pack5\":{\"Power Button On\":\"ff6"
+"d8cf0\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Wi"
+"dget Primary Disabled\":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\",\"Widget Secondary Disa"
+"bled\":\"ff4c4c4c\"},\"Pack6\":{\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"ff6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primar"
+"y 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widg"
+"et Secondary 2\":\"669bb0ff\",\"Widget Secondary Disabled\":\"ff4c4c4c\"},\"Pack7\":{\"Power Button On\":\"ff6d8cf0\",\"Rotary Arc\":\"f"
+"f6d8cf0\",\"Widget Fill Center\":-1.0,\"Widget Primary 1\":\"ff6d8cf0\",\"Widget Primary 2\":\"ff9bb0ff\",\"Widget Primary Disabled\""
+":\"ff666666\",\"Widget Secondary 1\":\"666d8cf0\",\"Widget Secondary 2\":\"669bb0ff\",\"Widget Secondary Disabled\":\"ff4c4c4c\"}},\"sy"
+"nth_version\":65542}";
 
 const char* default_vitalskin = (const char*) temp_binary_data_3;
 
@@ -9156,7 +9176,7 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x34f65c2f:  numBytes = 87; return _5_Limit_scl;
         case 0x5ebfc1b1:  numBytes = 85; return _7_Limit_scl;
         case 0xd4ac7689:  numBytes = 108; return Pythagorean_scl;
-        case 0xd9fa030b:  numBytes = 10663; return default_vitalskin;
+        case 0xd9fa030b:  numBytes = 12979; return default_vitalskin;
         case 0x11764cb9:  numBytes = 119380; return DroidSansMono_ttf;
         case 0xbd046e4d:  numBytes = 77192; return LatoLight_ttf;
         case 0xdc5a21d3:  numBytes = 75136; return LatoRegular_ttf;

@@ -27,11 +27,16 @@
 #include "synth_gui_interface.h"
 #include "synth_parameters.h"
 #include "utils.h"
+#include "../../third_party/vial-effects/loader/pack_registry.h"
 
 SynthBase::SynthBase() : expired_(false) {
   expired_ = LoadSave::isExpired();
   self_reference_ = std::make_shared<SynthBase*>();
   *self_reference_ = this;
+
+  // Effect packs: the libraries open on a worker thread; a pack effect is bypassed until its library is ready and then
+  // binds to it (PackModule::processWithInput).
+  vial_packs::Registry::get().startLoading();
 
   vial_debug::log("SynthBase: creating engine");
   engine_ = std::make_unique<vital::SoundEngine>();
@@ -65,7 +70,9 @@ SynthBase::SynthBase() : expired_(false) {
   Startup::doStartupChecks(midi_manager_.get());
 }
 
-SynthBase::~SynthBase() { }
+SynthBase::~SynthBase() {
+  vial_packs::Registry::get().finishLoading();
+}
 
 void SynthBase::valueChanged(const std::string& name, vital::mono_float value) {
   // A parameter that this engine does not implement (e.g. synth-only ones in the effect build) is ignored

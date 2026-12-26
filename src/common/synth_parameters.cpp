@@ -25,6 +25,8 @@
 #include "synth_oscillator.h"
 #include "synth_strings.h"
 #include "voice_handler.h"
+#include "pack_host.h"
+#include "../../third_party/vial-effects/loader/pack_registry.h"
 #include "wavetable.h"
 #include "utils.h"
 
@@ -360,24 +362,7 @@ namespace vital {
       ValueDetails::kIndexed, false, "", "Resonator Tuning", strings::kResonatorTuningNames },
     { "resonator_mpe", 0x000000, 0.0, 1.0, 0.0, 0.0, 1.0,
       ValueDetails::kIndexed, false, "", "Resonator MPE", strings::kResonatorMpeNames },
-    { "ultracomb_on", 0x000000, 0.0, 1.0, 0.0, 0.0, 1.0,
-      ValueDetails::kIndexed, false, "", "Ultracomb Switch", strings::kOffOnNames },
-    { "ultracomb_strength", 0x000000, 0.0, 1.0, 1.0, 0.0, 100.0,
-      ValueDetails::kLinear, false, "%", "Ultracomb Strength", nullptr },
-    { "ultracomb_phasing", 0x000000, 0.0, 1.0, 0.0, 0.0, 100.0,
-      ValueDetails::kLinear, false, "%", "Ultracomb Phasing", nullptr },
-    { "ultracomb_flanging", 0x000000, 0.0, 1.0, 0.0, 0.0, 2500.0,
-      ValueDetails::kQuartic, false, " ms", "Ultracomb Flanging", nullptr },
-    { "ultracomb_chaos", 0x000000, 0.0, 1.0, 0.0, 0.0, 2500.0,
-      ValueDetails::kQuartic, false, " ms", "Ultracomb Chaos", nullptr },
-    { "ultracomb_speed", 0x000000, -30.0, 30.0, 0.0, 0.0, 1.0,
-      ValueDetails::kLinear, false, " Hz", "Ultracomb Speed", nullptr },
-    { "ultracomb_multiplier", 0x000000, 1.0, 8.0, 1.0, 0.0, 1.0,
-      ValueDetails::kLinear, false, " x", "Ultracomb Multiplier", nullptr },
-    { "ultracomb_low_cut", 0x000000, 4.906891, 14.425215, 4.906891, 0.0, 1.0,
-      ValueDetails::kExponential, false, " Hz", "Ultracomb Low Cut", nullptr },
-    { "ultracomb_high_cut", 0x000000, 4.906891, 14.425215, 14.425215, 0.0, 1.0,
-      ValueDetails::kExponential, false, " Hz", "Ultracomb High Cut", nullptr },
+#include "../generated/vial_effects/effect_params.inc"
     { "utility_on", 0x000000, 0.0, 1.0, 0.0, 0.0, 1.0,
       ValueDetails::kIndexed, false, "", "Utility Switch", strings::kOffOnNames },
     { "utility_gain", 0x000000, -30.0, 30.0, 0.0, 0.0, 1.0,
@@ -1027,11 +1012,52 @@ namespace vital {
     {
       static const char* kEffectIds[] = { "chorus", "compressor", "delay", "distortion", "eq", "filter_fx",
                                           "flanger", "phaser", "reverb", "morph", "pitch_shifter",
-                                          "utility", "freq_shifter", "vibrato", "tremolo", "resonator", "ultracomb" };
+                                          "utility", "freq_shifter", "vibrato", "tremolo", "resonator",
+#include "../generated/vial_effects/effect_ids.inc"
+                                          };
       static const char* kEffectTitles[] = { "Chorus", "Compressor", "Delay", "Distortion", "EQ", "Filter fx",
                                              "Flanger", "Phaser", "Reverb", "Morph", "Pitch Shifter",
-                                             "Utility", "Freq Shifter", "Vibrato", "Tremolo", "Resonator", "Ultracomb" };
-      for (int e = 0; e < 17; ++e) {
+                                             "Utility", "Freq Shifter", "Vibrato", "Tremolo", "Resonator",
+#include "../generated/vial_effects/effect_names.inc"
+                                             };
+      // Effect packs: the generic pack effects (packfx0..) take the name, range, scale and default of the parameters of
+      // the pack that sits in that slot. Done before the copies are made, so every instance gets them.
+      {
+        vial_packs::Registry& packs = vial_packs::Registry::get();
+        // Only manifests are read here (this runs during static initialization); libraries are opened later.
+        if (packs.generation() == 0)
+          packs.scan(vial_packs::defaultFolders(), VIAL_PACK_HOST_NAME, VIAL_PACK_HOST_VERSION);
+        for (int slot = 0; slot < vial_packs::kPoolSize; ++slot) {
+          const vial_packs::Pack* pack = packs.slot(slot);
+          if (!pack)
+            continue;
+          const std::string prefix = "packfx" + std::to_string(slot);
+          for (size_t i = 0; i < pack->params.size(); ++i) {
+            const vial_packs::Param& p = pack->params[i];
+            auto found = details_lookup_.find(prefix + "_p" + std::to_string(i));
+            if (found == details_lookup_.end())
+              continue;
+            ValueDetails& d = found->second;
+            d.min = p.min;
+            d.max = p.max;
+            d.default_value = p.default_value;
+            d.display_multiply = p.display_multiply;
+            d.post_offset = p.post_offset;
+            d.display_units = p.units;
+            d.display_name = pack->name + " " + p.display;
+            d.local_description = d.display_name;
+            static const std::map<std::string, ValueDetails::ValueScale> kScales = {
+              { "kIndexed", ValueDetails::kIndexed }, { "kLinear", ValueDetails::kLinear },
+              { "kQuadratic", ValueDetails::kQuadratic }, { "kCubic", ValueDetails::kCubic },
+              { "kQuartic", ValueDetails::kQuartic }, { "kSquareRoot", ValueDetails::kSquareRoot },
+              { "kExponential", ValueDetails::kExponential } };
+            auto scale = kScales.find(p.scale);
+            d.value_scale = scale != kScales.end() ? scale->second : ValueDetails::kLinear;
+          }
+        }
+      }
+
+      for (int e = 0; e < static_cast<int>(sizeof(kEffectIds) / sizeof(kEffectIds[0])); ++e) {
         std::string id = kEffectIds[e];
         std::string title = kEffectTitles[e];
         std::string start = id + "_";
