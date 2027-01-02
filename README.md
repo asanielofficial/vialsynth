@@ -9,7 +9,7 @@ VialSynth is a wavetable synthesizer plugin. It is built from GPLv3 synthesizer 
 > plain zips if you prefer to copy the files yourself.
 >
 > **Formats.** VST3 and CLAP for Windows, macOS and Linux, plus an Audio Unit (AU) for macOS, LV2 for Linux and a
-> standalone app for all three. See the [release notes](.github/release-notes/1.3.2.md) for what is in the latest version.
+> standalone app for all three. See the [release notes](.github/release-notes/1.4.md) for what is in the latest version.
 
 ![VialSynth main window](docs/images/main-window.png)
 
@@ -17,7 +17,7 @@ VialSynth is a wavetable synthesizer plugin. It is built from GPLv3 synthesizer 
 
 - Three wavetable oscillators and a sample oscillator, with a 3D wavetable display and editor.
 - Spectral and Distort table windows for each oscillator: load tables, drag to morph, and modulate their knobs.
-- Two filters, an effects rack (chorus, compressor, delay, distortion, EQ, filter, flanger, phaser, reverb, morph, pitch shifter, utility, freq shifter, vibrato, tremolo, resonator and ultracomb), 32 LFOs, 32 envelopes, 16 random LFOs and 8 macros, with point modulation.
+- Two filters, an effects rack (chorus, compressor, delay, distortion, EQ, filter, flanger, phaser, reverb, morph, pitch shifter, utility, freq shifter, vibrato, tremolo and resonator, plus effect packs such as Ultracomb), 32 LFOs, 32 envelopes, 16 random LFOs and 8 macros, with point modulation.
 - A skin editor and resizable window; skins load from `.vialskin` and `.vitalskin` files.
 - No account and no web service: VialSynth never connects to a server.
 
